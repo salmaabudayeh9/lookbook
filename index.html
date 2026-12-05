@@ -93,7 +93,12 @@ input,select{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);backgroun
 .srow:hover .arr,.arr:focus-visible{opacity:1}
 .arr.l{left:12px}.arr.r{right:12px}
 @media(hover:none){.arr{display:none}}
-.foot{display:flex;gap:10px;padding:0 18px 12px}
+.picks{display:grid;gap:8px;padding:0 18px 14px}
+.picks .label{font-size:14px;color:var(--muted);font-weight:500}
+.picks .chip{background:var(--paper)}
+.picks .chip[aria-pressed=true]{background:var(--ink)}
+.fit{color:var(--sage);font-weight:600}
+.foot{display:flex;gap:10px;padding:14px 18px 0}
 .foot .btn{flex:1 1 0;padding:0 14px}
 .toggles{display:flex;flex-wrap:wrap;gap:4px 22px;padding:8px 18px 0;border-top:1px solid var(--line);margin:8px 18px 0;padding-inline:0}
 @keyframes dice{to{transform:rotate(360deg)}}
@@ -323,13 +328,13 @@ function garment(shape,hex){
 const pic=it=>`<div class="pic">${it.img?`<img src="${esc(it.img)}" alt="">`:garment(it.shape,hexOf(it.colour))}</div>`;
 
 /* ---------- saved closet ---------- */
-const SAMPLE=[['White T-shirt','tee','White'],['Pink T-shirt','tee','Pink'],['Light blue shirt','shirt','Blue'],['Cream blouse','blouse','Cream'],['Black jumper','jumper','Black',2,2],['Rust jumper','jumper','Rust'],['Dark jeans','jeans','Navy'],['Beige trousers','trousers','Beige'],['Black trousers','trousers','Black',2,3],['Sage skirt','skirt','Sage'],['Lilac dress','dress','Lilac'],['Black dress','dress','Black',1,3],['White trainers','trainers','White'],['Camel loafers','loafers','Camel'],['Black boots','boots','Black',3,2,1],['Denim jacket','jacket','Blue'],['Navy blazer','blazer','Navy'],['Grey wool coat','coat','Grey'],['Yellow raincoat','raincoat','Yellow',2,1,1]]
+const SAMPLE=[['White T-shirt','tee','White'],['Pink T-shirt','tee','Pink'],['Light blue shirt','shirt','Blue'],['Cream blouse','blouse','Cream'],['White shirt','shirt','White'],['Red blouse','blouse','Red',1,2],['Sage knit jumper','jumper','Sage',2,2],['Black jumper','jumper','Black',2,2],['Rust jumper','jumper','Rust'],['Dark jeans','jeans','Navy'],['Beige trousers','trousers','Beige'],['Black trousers','trousers','Black',2,3],['Sage skirt','skirt','Sage'],['Black skirt','skirt','Black',1,2],['Lilac dress','dress','Lilac'],['Black dress','dress','Black',1,3],['White trainers','trainers','White'],['Camel loafers','loafers','Camel'],['Black boots','boots','Black',3,2,1],['Denim jacket','jacket','Blue'],['Navy blazer','blazer','Navy'],['Grey wool coat','coat','Grey'],['Yellow raincoat','raincoat','Yellow',2,1,1]]
   .map((a,i)=>({id:'s'+i,name:a[0],shape:a[1],type:SH[a[1]].type,colour:a[2],warmth:a[3]||SH[a[1]].warm,formality:a[4]||SH[a[1]].form,rain:!!a[5]}));
 const nextDay=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
-const fresh=()=>({city:'Madrid',items:SAMPLE.map(x=>({...x})),plans:[{id:'p0',date:nextDay(2),time:'14:00',title:'Family lunch (example)',items:['s3','s7','s13','s16']}]});
-let S;try{S=JSON.parse(localStorage.getItem('lookbook-v2'))}catch(e){}
+const fresh=()=>({city:'Madrid',items:SAMPLE.map(x=>({...x})),plans:[{id:'p0',date:nextDay(2),time:'14:00',title:'Family lunch (example)',items:['s3','s10','s17','s21']}]});
+let S;try{S=JSON.parse(localStorage.getItem('lookbook-v3'))}catch(e){}
 if(!S||!Array.isArray(S.items))S=fresh();
-const save=()=>{try{localStorage.setItem('lookbook-v2',JSON.stringify(S));return true}catch(e){return false}};
+const save=()=>{try{localStorage.setItem('lookbook-v3',JSON.stringify(S));return true}catch(e){return false}};
 const byId=id=>S.items.find(i=>i.id===id);
 
 /* ---------- weather ---------- */
@@ -376,51 +381,100 @@ function renderWeather(){
 
 /* ---------- outfit engine ---------- */
 const KINDS=['layer','top','dress','bottom','shoes'];
-const ST={dress:{ev:'everyday',date:ymd(new Date()),time:'12:00',t:15,rain:false,c:2,sel:{},pin:{},dressOn:false,layer:true,layerAuto:true,cands:{}},
-          plan:{ev:'dinner',date:nextDay(1),time:'20:00',t:15,rain:false,c:2,sel:{},pin:{},dressOn:false,layer:true,layerAuto:true,cands:{}}};
+const mk=(ev,date,time)=>({ev,date,time,t:15,rain:false,c:2,sel:{},pin:{},dressOn:false,layer:true,layerAuto:true,cands:{},ideas:[],idea:0});
+const ST={dress:mk('everyday',ymd(new Date()),'12:00'),plan:mk('dinner',nextDay(1),'20:00')};
+/* each occasion has its own taste, so every tap changes the outfit */
+const OCCP={everyday:'every day',work:'work',class:'class',dinner:'a dinner out',date:'a date night',family:'a family lunch',party:'a party',wedding:'a wedding',interview:'an interview',sport:'a walk or sport'};
+const FLAV={
+  everyday:i=>i.type==='top'&&!NEUTRAL.includes(i.colour)?.6:0,
+  work:i=>(NEUTRAL.includes(i.colour)?.6:0)+(['shirt','trousers','loafers','blazer'].includes(i.shape)?.5:0),
+  class:i=>['jeans','tee','jumper','trainers'].includes(i.shape)?.7:0,
+  dinner:i=>['blouse','shirt','loafers','trousers'].includes(i.shape)?.8:0,
+  date:i=>(['Black','Navy','Red','Lilac','Brown'].includes(i.colour)?1:0)+(i.type==='dress'?1.2:0),
+  family:i=>(['White','Cream','Beige','Pink','Sage','Blue','Lilac'].includes(i.colour)?.9:0)+(i.shape==='jumper'?1.3:0)+(i.shape==='skirt'?.3:0),
+  party:i=>(NEUTRAL.includes(i.colour)?0:1.3)+(i.type==='dress'?.3:0)+(i.colour==='Black'?.7:0)+(i.shape==='blouse'?1:0)+(i.shape==='skirt'?.6:0),
+  wedding:i=>(i.colour==='Black'?-1:.3)+(i.type==='dress'?1.2:0)+(i.shape==='blazer'?1:0),
+  interview:i=>['Black','Navy','Grey','White'].includes(i.colour)?1:0,
+  sport:i=>(['trainers','jeans','tee'].includes(i.shape)?1.5:0)-(i.type==='dress'?3:0)-(i.shape==='blazer'?2:0)
+};
+const needOf=(kind,st)=>{const t=st.t;return{top:st.layer?(t<8?2:1):(t>=22?1:t>=14?2:3),dress:st.layer?(t<8?2:1):(t>=18?1:2),bottom:t>=24?1:t<12?2:1.5,shoes:t<10?2.5:1.5,layer:t<10?3:t<16?2:1}[kind]};
 function rank(kind,st){
-  const f=occForm(st.ev),t=st.t,rain=st.rain;
-  const w={top:t>=22?1:t>=14?1.5:t>=8?2:3,dress:t>=18?1:2,bottom:t>=24?1:t<12?2:1.5,shoes:t<10?2.5:1.5,layer:t<10?3:t<16?2:1}[kind];
-  const bonus=i=>kind==='shoes'&&rain?(i.rain?2:i.warmth===1?-1:0):kind==='layer'&&rain&&i.rain?2.5:kind==='dress'&&t<12?-1:0;
-  return S.items.filter(i=>i.type===kind).map(i=>({id:i.id,s:-3*Math.abs(i.formality-f)-Math.abs(i.warmth-w)+bonus(i)})).sort((a,b)=>b.s-a.s);
+  const f=occForm(st.ev),t=st.t,rain=st.rain,w=needOf(kind,st),fl=FLAV[st.ev]||FLAV.everyday;
+  const bonus=i=>kind==='shoes'&&rain?(i.rain?2:i.warmth===1?-1:0):kind==='layer'?(rain?(i.rain?2.5:0):(i.rain?-1:0)):kind==='dress'&&t<12?-1:0;
+  return S.items.filter(i=>i.type===kind).map(i=>({id:i.id,s:-3*Math.abs(i.formality-f)-Math.abs(i.warmth-w)+bonus(i)+fl(i)})).sort((a,b)=>b.s-a.s);
 }
 const rows=st=>[...(st.layer?['layer']:[]),...(st.dressOn?['dress']:['top','bottom']),'shoes'].filter(k=>st.cands[k]&&st.cands[k].length);
-function harmonise(st,changed){
-  if(st.dressOn||st.pin.bottom)return;
-  const a=byId(st.sel.top),b=byId(st.sel.bottom);if(!a||!b)return;
-  if(NEUTRAL.includes(a.colour)||NEUTRAL.includes(b.colour))return;
-  const c=st.cands.bottom,best=c[0].s,alt=c.filter(x=>x.s>=best-3&&NEUTRAL.includes(byId(x.id).colour));
-  if(alt.length)st.sel.bottom=(changed?alt[Math.floor(Math.random()*alt.length)]:alt[0]).id;
+const harm=(a,b)=>NEUTRAL.includes(a.colour)||NEUTRAL.includes(b.colour)?(a.colour===b.colour?-.5:0):(a.colour===b.colour?0:-2);
+/* the recommendations: the best real pairings from your closet */
+function makeIdeas(st){
+  const c=st.cands,combos=[];
+  c.top.slice(0,5).forEach(a=>c.bottom.slice(0,5).forEach(b=>combos.push({dressOn:false,main:a.id,sel:{top:a.id,bottom:b.id},s:a.s+b.s+harm(byId(a.id),byId(b.id))})));
+  c.dress.slice(0,3).forEach(d=>combos.push({dressOn:true,main:d.id,sel:{dress:d.id},s:d.s*2}));
+  combos.sort((a,b)=>b.s-a.s);
+  const out=[],used=new Set();
+  for(const x of combos){if(used.has(x.main))continue;used.add(x.main);out.push(x);if(out.length===3)break}
+  const pick=(list,i)=>!list.length?null:list[i]&&list[0].s-list[i].s<=2?list[i].id:list[0].id;
+  const lay=st.rain?c.layer:c.layer.filter(x=>!byId(x.id).rain);
+  return out.map((x,i)=>({dressOn:x.dressOn,sel:{...x.sel,shoes:pick(c.shoes,i),layer:pick(lay.length?lay:c.layer,i)}}));
+}
+function applyIdea(st,i){
+  const id=st.ideas[i];if(!id)return;st.idea=i;
+  if(!st.pin.top&&!st.pin.bottom&&!st.pin.dress)st.dressOn=id.dressOn;
+  KINDS.forEach(k=>{if(!st.pin[k]&&id.sel[k])st.sel[k]=id.sel[k]});
 }
 function build(k){
   const st=ST[k];
   KINDS.forEach(kind=>st.cands[kind]=rank(kind,st));
   if(st.layerAuto)st.layer=st.t<20||st.rain;
-  if(!st.cands.dress.length)st.dressOn=false;
-  if(!st.cands.top.length||!st.cands.bottom.length)st.dressOn=st.cands.dress.length>0;
+  KINDS.forEach(kind=>st.cands[kind]=rank(kind,st));
   KINDS.forEach(kind=>{const ids=st.cands[kind].map(x=>x.id);if(!(st.pin[kind]&&ids.includes(st.sel[kind]))){st.sel[kind]=ids[0];st.pin[kind]=false}});
-  harmonise(st,false);
+  st.ideas=makeIdeas(st);
+  if(st.ideas.length)applyIdea(st,0);else st.dressOn=!st.cands.top.length||!st.cands.bottom.length?st.cands.dress.length>0:false;
 }
-function shuffle(k){
-  const st=ST[k];
-  rows(st).forEach(kind=>{
-    if(st.pin[kind])return;
-    const c=st.cands[kind],best=c[0].s;
-    let pool=c.filter(x=>x.s>=best-3&&x.id!==st.sel[kind]);
-    if(!pool.length)pool=c.filter(x=>x.id!==st.sel[kind]);
-    if(pool.length)st.sel[kind]=pool[Math.floor(Math.random()*pool.length)].id;
-  });
-  harmonise(st,true);
+/* surprise me: anything from your closet, keeping pinned pieces */
+function surprise(st){
+  const free=!st.pin.top&&!st.pin.bottom&&!st.pin.dress;
+  if(free&&st.cands.dress.length&&st.cands.top.length&&st.cands.bottom.length)st.dressOn=Math.random()<.3;
+  rows(st).forEach(kind=>{if(st.pin[kind])return;const pool=st.cands[kind].filter(x=>x.id!==st.sel[kind]);if(pool.length)st.sel[kind]=pool[Math.floor(Math.random()*pool.length)].id});
+  if(!st.dressOn&&!st.pin.bottom){const a=byId(st.sel.top),b=byId(st.sel.bottom);if(a&&b&&harm(a,b)<-1){const alt=st.cands.bottom.find(x=>harm(a,byId(x.id))>-1);if(alt)st.sel.bottom=alt.id}}
+  st.idea=-1;
 }
+const fitWord=(st,kind)=>{const c=st.cands[kind],i=c.findIndex(x=>x.id===st.sel[kind]);if(i<0)return'';return i===0?'best fit':c[0].s-c[i].s<=2?'also good':'not ideal today'};
+
+/* why it works: talks about the actual pieces, and names a better one from your closet when there is one */
 function why(k){
-  const st=ST[k],f=occForm(st.ev),name=occName(st.ev),items=rows(st).map(r=>byId(st.sel[r])).filter(Boolean),get=t=>items.find(i=>i.type===t);
-  const lay=get('layer'),top=get('top'),bot=get('bottom'),sh=get('shoes'),R=[];
-  if(lay)R.push(st.rain&&lay.rain?`Rain is likely around ${st.time}, so the ${lower(lay.name)} keeps you dry.`:st.t<10?`Only ${st.t}° at ${st.time}: the ${lower(lay.name)} keeps you warm.`:`${st.t}° at ${st.time}: the ${lower(lay.name)} is easy to take off if it warms up.`);
-  else R.push(`${st.t}° at ${st.time}, so you can skip the jacket.`);
-  const off=items.filter(i=>Math.abs(i.formality-f)>=2);
-  R.push(off.length?`The ${lower(off[0].name)} is a little ${off[0].formality<f?'casual':'dressy'} for ${lower(name)}. Swipe for another, or add more pieces to your closet.`:`${name} means ${['','relaxed','smart but comfy','dressed up'][f]}, and these pieces fit.`);
-  if(top&&bot){const a=NEUTRAL.includes(top.colour),b=NEUTRAL.includes(bot.colour);R.push(a&&b?'Calm neutral colours: easy to wear together.':a||b?`${top.colour} with ${lower(bot.colour)}: one colour, one neutral, always works.`:'Two colours together: bold, if that is your mood today.')}
-  if(st.rain&&sh&&!sh.rain)R.push('Your shoes might get wet. Boots would be better if you have them.');
+  const st=ST[k],t=st.t,time=st.time,f=occForm(st.ev),occ=OCCP[st.ev],R=[];
+  const n=i=>lower(i.name),pl=i=>['jeans','trousers','trainers','loafers','boots'].includes(i.shape),kn=i=>i.shape==='tee'?'T-shirt':(SH[i.shape]?SH[i.shape].name.toLowerCase():'piece'),get=kind=>rows(st).includes(kind)?byId(st.sel[kind]):null;
+  const alt=(kind,ok)=>{const x=(st.cands[kind]||[]).map(c=>byId(c.id)).find(i=>i.id!==st.sel[kind]&&ok(i));return x||null};
+  const L=get('layer'),T=get('dress')||get('top'),B=get('bottom'),Sh=get('shoes');
+  if(L){const need=needOf('layer',st);
+    if(st.rain){if(L.rain)R.push(`Rain is likely around ${time}, and the ${n(L)} is made for it.`);else{const r=alt('layer',i=>i.rain);R.push(`Rain is likely around ${time} and the ${n(L)} isn't waterproof.${r?` The ${n(r)} would keep you drier.`:' Take an umbrella.'}`)}}
+    else if(L.rain){const w=alt('layer',i=>!i.rain&&i.warmth>=need);R.push(`No rain is forecast, so you can leave the ${n(L)} at home.${w?` The ${n(w)} suits ${t}° better.`:''}`)}
+    else if(L.warmth<need){const w=alt('layer',i=>i.warmth>L.warmth&&!i.rain),trade=w&&Math.abs(w.formality-f)>Math.abs(L.formality-f);
+      R.push(trade?`The ${n(L)} suits ${occ} best, but ${t}° at ${time} is chilly. Bring the ${n(w)} for outside.`:`${t}° at ${time} is chilly for the ${n(L)}.${w?` The ${n(w)} would be warmer.`:' Wear something warm underneath.'}`)}
+    else if(L.warmth>need){const w=alt('layer',i=>i.warmth<L.warmth&&!i.rain),trade=w&&Math.abs(w.formality-f)>Math.abs(L.formality-f);
+      R.push(trade?`The ${n(L)} is on the warm side for ${t}°, but it looks right for ${occ}, more than the ${n(w)}. Easy to take off inside.`:`The ${n(L)} may feel too warm at ${t}°.${w?` The ${n(w)} is lighter.`:''}`)}
+    else R.push(L.warmth===3?`A proper warm layer for ${t}° at ${time}: the ${n(L)} is the right call.`:L.warmth===2?`The ${n(L)} is just the right weight for ${t}° at ${time}.`:`${t}° only needs something light, so the ${n(L)} is enough.`);
+  }else if(t<16)R.push(`It's ${t}° at ${time}. You may want a jacket: tap "Add a jacket".`);
+  else R.push(`${t}° at ${time} is warm enough to go without a jacket.`);
+  if(T){const need=needOf(T.type,st),d=T.formality-f;
+    const wp=T.warmth<need?`a little thin for ${t}°`:T.warmth>need+.5?`quite warm for ${t}°`:T.warmth===3?`cosy for ${t}°`:T.warmth===1?`light and easy`:`comfortable for ${t}°`;
+    const fp=d===0?`right for ${occ}`:d<0?`a bit casual for ${occ}`:`a little dressy for ${occ}`;
+    const a=d<0?alt(T.type,i=>i.formality>=f):T.warmth<need?alt(T.type,i=>i.warmth>T.warmth):null;
+    R.push(`The ${n(T)} is ${wp} and ${fp}.${a?` For ${d<0?'something smarter':'more warmth'}, try the ${n(a)}.`:''}`);
+  }
+  if(T&&B){const ta=NEUTRAL.includes(T.colour),bb=NEUTRAL.includes(B.colour),tw=`${lower(T.colour)} ${kn(T)}`,bw=`${lower(B.colour)} ${kn(B)}`;
+    if(T.colour===B.colour)R.push(`${T.colour} top and bottom: a matching, put-together look.`);
+    else if(ta&&bb)R.push(`${T.colour} and ${lower(B.colour)} are both calm colours, so the ${tw} and ${bw} go together easily.`);
+    else if(ta||bb){const calm=ta?T:B,pop=ta?B:T;R.push(`The ${lower(calm.colour)} ${kn(calm)} ${pl(calm)?'keep':'keeps'} it calm, so the ${lower(pop.colour)} ${kn(pop)} ${pl(pop)?'stand':'stands'} out.`)}
+    else{const c=alt('bottom',i=>NEUTRAL.includes(i.colour));R.push(`${T.colour} with ${lower(B.colour)} is a bold mix.${c?` For something calmer, swap in the ${n(c)}.`:''}`)}
+  }else if(T&&T.type==='dress')R.push(`A dress is the whole outfit in one piece, so there's nothing to match.`);
+  if(Sh){const d=Sh.formality-f;
+    if(st.rain){if(Sh.rain)R.push(`The ${n(Sh)} can handle wet streets.`);else{const r=alt('shoes',i=>i.rain);R.push(`The ${n(Sh)} might get wet.${r?` The ${n(r)} would be safer.`:''}`)}}
+    else if(t<8&&Sh.warmth===1){const w=alt('shoes',i=>i.warmth>1);R.push(`It's cold for the ${n(Sh)}.${w?` The ${n(w)} keep your feet warmer.`:''}`)}
+    else if(d<0){const a=alt('shoes',i=>i.formality>=f);R.push(`The ${n(Sh)} are casual for ${occ}.${a?` The ${n(a)} would look smarter.`:''}`)}
+    else R.push(`The ${n(Sh)} finish it off ${['','in a relaxed way','neatly','smartly'][Math.min(3,Sh.formality)]}.`);
+  }
   return R;
 }
 
@@ -428,19 +482,29 @@ function why(k){
 const PIN='<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>';
 const DICE='<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01" stroke-width="3"/></svg>';
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const ideaChips=st=>st.ideas.map((_,i)=>`<button class="chip" data-act="idea" data-i="${i}" aria-pressed="${i===st.idea}">${i?'Idea '+(i+1):'Best match'}</button>`).join('');
 function renderStage(k){
   const st=ST[k],el=$('#stage-'+k),R=rows(st);
   if(!R.length){el.innerHTML=`<div class="stage" style="padding:28px"><h2>Your closet is empty</h2><p>Add a top, a bottom and some shoes to get outfit ideas.</p><a class="btn" href="#closet" style="margin-top:12px">Add clothes</a></div>`;$('#why-'+k).innerHTML='';return}
-  el.innerHTML=`<div class="stage"><div class="foot"><button class="btn" data-act="shuffle">${DICE}Shuffle</button><button class="btn ghost" data-act="save">${HEART}Save</button></div>${R.map(kind=>{const c=st.cands[kind];return`<div class="srow" data-kind="${kind}">
-    <div class="rlabel">${LABEL[kind]}</div>
-    <button class="pin" data-act="pin" aria-pressed="${!!st.pin[kind]}" aria-label="Keep this ${LABEL[kind].toLowerCase()} when you shuffle">${PIN}</button>
+  el.innerHTML=`<div class="stage">
+  <div class="picks"><span class="label">Our picks for you</span><div class="chips" id="picks-${k}">${ideaChips(st)}</div></div>
+  ${R.map(kind=>{const c=st.cands[kind];return`<div class="srow" data-kind="${kind}">
+    <div class="rlabel">${LABEL[kind]} · <span class="fit">${fitWord(st,kind)}</span></div>
+    <button class="pin" data-act="pin" aria-pressed="${!!st.pin[kind]}" aria-label="Keep this ${LABEL[kind].toLowerCase()}">${PIN}</button>
     ${c.length>1?`<button class="arr l" data-act="prev" aria-label="Previous ${LABEL[kind].toLowerCase()}">‹</button><button class="arr r" data-act="next" aria-label="Next ${LABEL[kind].toLowerCase()}">›</button>`:''}
-    <div class="strip" tabindex="0" aria-label="${LABEL[kind]}. Swipe or use the arrow keys to change it.">${c.map(x=>{const it=byId(x.id);return`<div class="it${x.id===st.sel[kind]?' on':''}" data-id="${esc(x.id)}">${pic(it)}<span>${esc(it.name)}</span></div>`}).join('')}</div>
+    <div class="strip" tabindex="0" aria-label="${LABEL[kind]}. Best fits first. Swipe or use the arrow keys to change it.">${c.map(x=>{const it=byId(x.id);return`<div class="it${x.id===st.sel[kind]?' on':''}" data-id="${esc(x.id)}">${pic(it)}<span>${esc(it.name)}</span></div>`}).join('')}</div>
   </div>`}).join('')}
+  <div class="foot"><button class="btn" data-act="save">${HEART}Save</button><button class="btn ghost" data-act="surprise">${DICE}Surprise me</button></div>
   <div class="toggles">${st.cands.dress.length&&st.cands.top.length&&st.cands.bottom.length?`<button class="link" data-act="dress">${st.dressOn?'Wear a top and bottom instead':'Wear a dress instead'}</button>`:''}${st.cands.layer.length?`<button class="link" data-act="layer">${st.layer?'No jacket':'Add a jacket'}</button>`:''}</div></div>`;
   renderWhy(k);wire(k);align(k);
 }
 const renderWhy=k=>{$('#why-'+k).innerHTML=`<h3>Why it works</h3><ul>${why(k).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`};
+function refresh(k,smooth){
+  const st=ST[k],el=$('#stage-'+k);
+  el.querySelectorAll('.srow').forEach(r=>r.querySelector('.fit').textContent=fitWord(st,r.dataset.kind));
+  const p=$('#picks-'+k);if(p)p.innerHTML=ideaChips(st);
+  if(smooth)align(k,'smooth');renderWhy(k);
+}
 function centre(sp,it,how){sp.scrollTo({left:it.offsetLeft-sp.offsetLeft-(sp.clientWidth-it.offsetWidth)/2,behavior:how})}
 function align(k,how){
   const st=ST[k],el=$('#stage-'+k);
@@ -453,7 +517,7 @@ function settle(k,r){
   sp.querySelectorAll('.it').forEach(it=>{const d=Math.abs(it.offsetLeft-sp.offsetLeft+it.offsetWidth/2-mid);if(d<bd){bd=d;best=it}});
   if(!best)return;
   sp.querySelectorAll('.it').forEach(x=>x.classList.toggle('on',x===best));
-  if(st.sel[r.dataset.kind]!==best.dataset.id){st.sel[r.dataset.kind]=best.dataset.id;renderWhy(k)}
+  if(st.sel[r.dataset.kind]!==best.dataset.id){st.sel[r.dataset.kind]=best.dataset.id;refresh(k,false)}
 }
 function step(sp,d){const its=[...sp.querySelectorAll('.it')],i=its.findIndex(x=>x.classList.contains('on')),t=its[Math.max(0,Math.min(its.length-1,i+d))];if(t)centre(sp,t,slow())}
 function wire(k){
@@ -464,12 +528,16 @@ function wire(k){
   el.onclick=e=>{
     const b=e.target.closest('[data-act]'),r=e.target.closest('.srow'),it=e.target.closest('.it');
     if(!b){if(it&&!it.classList.contains('on'))centre(it.parentNode,it,slow());return}
-    const a=b.dataset.act;
+    const a=b.dataset.act,was=st.dressOn;
     if(a==='prev'||a==='next')step(r.querySelector('.strip'),a==='prev'?-1:1);
-    if(a==='pin'){const kind=r.dataset.kind;st.pin[kind]=!st.pin[kind];b.setAttribute('aria-pressed',st.pin[kind]);toast(st.pin[kind]?`Pinned. Shuffle keeps this ${LABEL[kind].toLowerCase()}.`:'Unpinned.')}
-    if(a==='shuffle'){shuffle(k);b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');align(k,'smooth');renderWhy(k)}
-    if(a==='dress'){st.dressOn=!st.dressOn;renderStage(k)}
-    if(a==='layer'){st.layer=!st.layer;st.layerAuto=false;renderStage(k)}
+    if(a==='pin'){const kind=r.dataset.kind;st.pin[kind]=!st.pin[kind];b.setAttribute('aria-pressed',st.pin[kind]);toast(st.pin[kind]?`Pinned. Other picks keep this ${LABEL[kind].toLowerCase()}.`:'Unpinned.')}
+    if(a==='idea'||a==='surprise'){
+      if(a==='idea')applyIdea(st,+b.dataset.i);else surprise(st);
+      if(st.dressOn!==was)renderStage(k);else refresh(k,true);
+      if(a==='surprise'){const s=el.querySelector('[data-act=surprise]');s.classList.remove('spin');void s.offsetWidth;s.classList.add('spin')}
+    }
+    if(a==='dress'){st.dressOn=!st.dressOn;st.idea=-1;renderStage(k)}
+    if(a==='layer'){st.layer=!st.layer;st.layerAuto=false;st.cands.top=rank('top',st);renderStage(k)}
     if(a==='save'){
       const title=k==='plan'?($('#pName').value.trim()||occName(st.ev)):`${occName(st.ev)} look`;
       S.plans.push({id:'p'+Date.now(),date:st.date,time:st.time,title,items:rows(st).map(r=>st.sel[r])});save();
