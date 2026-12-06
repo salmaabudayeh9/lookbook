@@ -104,6 +104,21 @@ input,select{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);backgroun
 @keyframes dice{to{transform:rotate(360deg)}}
 .spin svg{animation:dice .5s ease}
 .side{display:grid;gap:18px}
+@media(min-width:901px){
+  #v-dress .split{grid-template-columns:minmax(0,640px) minmax(0,330px);gap:22px;justify-content:center}
+  #v-dress .side{gap:14px}
+  #stage-dress .stage{padding:12px 0 16px}
+  #stage-dress .picks{padding-bottom:6px}
+  #stage-dress .srow{padding-top:0}
+  #stage-dress .rlabel{position:absolute;top:2px;left:12px;z-index:1;padding:1px 6px;background:var(--blush)}
+  #stage-dress .strip::before,#stage-dress .strip::after{flex-basis:37%}
+  #stage-dress .it{flex-basis:26%;padding:4px 2px 2px;gap:0}
+  #stage-dress .srow[data-kind=shoes] .pic{aspect-ratio:100/72}
+  #stage-dress .it span{line-height:1.25}
+  #stage-dress .pin{top:4px;left:calc(50% + 60px)}
+  #stage-dress .foot{padding-top:10px}
+  #stage-dress .toggles{margin-top:6px;padding-top:4px}
+}
 .card{background:var(--paper);border:1px solid var(--line);padding:22px}
 .why ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
 .why li{padding-left:22px;position:relative}
@@ -115,6 +130,28 @@ input,select{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);backgroun
 .day{width:58px;text-align:center;border:1.5px solid var(--ink);padding:4px 0}
 .day b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1}
 .day small{font-size:13px}
+button.day{background:none;color:inherit;font:inherit;cursor:pointer}
+.tbtn{background:none;border:0;padding:2px 0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.tbtn:hover,button.day:hover+div .tbtn{text-decoration-color:currentColor}
+button.day:hover{background:var(--paper)}
+#plans .mini .pic{width:53px}
+#plans .plan-li{padding-inline:10px;margin-inline:-10px}
+#plans .plan-li.sel{background:var(--blush)}
+.sched{display:grid;grid-template-columns:minmax(0,640px) minmax(0,380px);gap:28px;align-items:start}
+.sched>#plans{max-width:none!important}
+#pdetail{position:sticky;top:calc(var(--headh,100px) + 16px)}
+#pdetail h3{padding-right:70px}
+#pdetail .when2{color:var(--muted);margin:4px 0 0;font-size:15px}
+#pdetail ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+#pdetail li::before{display:none}
+#pdetail li{padding-left:0;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start}
+#pdetail li .pic{width:48px;background:var(--tile);padding:3px}
+#pdetail li b{font-weight:600;display:block}
+#pdetail li p{margin:2px 0 0;font-size:15px;color:var(--muted);line-height:1.45}
+#pdetail .close{position:absolute;top:16px;right:16px;background:none;border:1.5px solid var(--line);padding:4px 10px;font-size:14px;cursor:pointer}
+#pdetail{position:relative}
+@media(min-width:1000px){#pdetail{position:sticky}}
+@media(max-width:999px){.sched{grid-template-columns:minmax(0,1fr)}#pdetail{position:relative;top:auto;margin:4px 0 12px}}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 22px;font-weight:500;z-index:20;max-width:calc(100% - 32px)}
 </style>
 <section id="v-dress" class="view"><div class="wrap">
@@ -233,7 +270,7 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 
 <section id="v-schedule" class="view" hidden><div class="wrap">
   <div class="intro"><h1>Your schedule</h1><p class="muted">Every outfit you've saved, in date order.</p></div>
-  <div id="plans" style="max-width:760px"></div>
+  <div class="sched"><div id="plans"></div><div id="pside"></div></div>
 </div></section>
 
 <style>
@@ -568,24 +605,28 @@ function why(k){
     else R.push(L.warmth===3?`A proper warm layer for ${t}° at ${time}: the ${n(L)} is the right call.`:L.warmth===2?`The ${n(L)} is just the right weight for ${t}° at ${time}.`:`${t}° only needs something light, so the ${n(L)} is enough.`);
   }else if(t<16)R.push(`It's ${t}° at ${time}. You may want a jacket: tap "Add a jacket".`);
   else R.push(`${t}° at ${time} is warm enough to go without a jacket.`);
+  const by={},tag=i=>{if(i&&R.length)by[i.id]=R[R.length-1]};if(L)tag(L);
   if(T){const need=needOf(T.type,st),d=T.formality-f;
     const wp=T.warmth<need?`a little thin for ${t}°`:T.warmth>need+.5?`quite warm for ${t}°`:T.warmth===3?`cosy for ${t}°`:T.warmth===1?`light and easy`:`comfortable for ${t}°`;
     const fp=d===0?`right for ${occ}`:d<0?`a bit casual for ${occ}`:`a little dressy for ${occ}`;
     const a=d<0?alt(T.type,i=>i.formality>=f):T.warmth<need?alt(T.type,i=>i.warmth>T.warmth):null;
     R.push(`The ${n(T)} is ${wp} and ${fp}.${a?` For ${d<0?'something smarter':'more warmth'}, try the ${n(a)}.`:''}`);
   }
+  tag(T);
   if(T&&B){const ta=NEUTRAL.includes(T.colour),bb=NEUTRAL.includes(B.colour),tw=`${lower(T.colour)} ${kn(T)}`,bw=`${lower(B.colour)} ${kn(B)}`;
     if(T.colour===B.colour)R.push(`${T.colour} top and bottom: a matching, put-together look.`);
     else if(ta&&bb)R.push(`${T.colour} and ${lower(B.colour)} are both calm colours, so the ${tw} and ${bw} go together easily.`);
     else if(ta||bb){const calm=ta?T:B,pop=ta?B:T;R.push(`The ${lower(calm.colour)} ${kn(calm)} ${pl(calm)?'keep':'keeps'} it calm, so the ${lower(pop.colour)} ${kn(pop)} ${pl(pop)?'stand':'stands'} out.`)}
     else{const c=alt('bottom',i=>NEUTRAL.includes(i.colour));R.push(`${T.colour} with ${lower(B.colour)} is a bold mix.${c?` For something calmer, swap in the ${n(c)}.`:''}`)}
   }else if(T&&T.type==='dress')R.push(`A dress is the whole outfit in one piece, so there's nothing to match.`);
+  if(B)tag(B);
   if(Sh){const d=Sh.formality-f;
     if(st.rain){if(Sh.rain)R.push(`The ${n(Sh)} can handle wet streets.`);else{const r=alt('shoes',i=>i.rain);R.push(`The ${n(Sh)} might get wet.${r?` The ${n(r)} would be safer.`:''}`)}}
     else if(t<8&&Sh.warmth===1){const w=alt('shoes',i=>i.warmth>1);R.push(`It's cold for the ${n(Sh)}.${w?` The ${n(w)} keep your feet warmer.`:''}`)}
     else if(d<0){const a=alt('shoes',i=>i.formality>=f);R.push(`The ${n(Sh)} are casual for ${occ}.${a?` The ${n(a)} would look smarter.`:''}`)}
     else R.push(`The ${n(Sh)} finish it off ${['','in a relaxed way','neatly','smartly'][Math.min(3,Sh.formality)]}.`);
   }
+  tag(Sh);R.by=by;
   return R;
 }
 
@@ -651,7 +692,7 @@ function wire(k){
     if(a==='layer'){st.layer=!st.layer;st.layerAuto=false;st.cands.top=rank('top',st);renderStage(k)}
     if(a==='save'){
       const title=k==='plan'?($('#pName').value.trim()||occName(st.ev)):`${occName(st.ev)} look`;
-      S.plans.push({id:'p'+Date.now(),date:st.date,time:st.time,title,items:rows(st).map(r=>st.sel[r])});save();
+      const W=why(k);S.plans.push({id:'p'+Date.now(),date:st.date,time:st.time,title,ev:st.ev,t:st.t,rain:st.rain,items:rows(st).map(r=>st.sel[r]),why:[...W],reasons:W.by});save();
       renderSoon();renderPlans();
       el.querySelector('.savedline')?.remove();el.querySelector('.foot').insertAdjacentHTML('afterend',`<p class="savedline" role="status">Saved for ${esc(fmtDate(st.date))}, ${esc(st.time)}. <a href="#schedule">View schedule</a></p>`);
     }
@@ -674,12 +715,28 @@ function setWeather(k){
 }
 
 /* ---------- plans ---------- */
-const planLi=p=>{const d=parseD(p.date),its=p.items.map(byId).filter(Boolean);
-  return`<div class="plan-li"><div class="day"><small>${d.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB',{month:'short'})}</small></div><div><b style="font-weight:600">${esc(p.title)}</b> <span class="muted">· ${esc(p.time)}</span><div class="mini">${its.map(pic).join('')}</div></div><button class="link" data-del="${esc(p.id)}">Remove</button></div>`};
+const planLi=(p,act)=>{const d=parseD(p.date),its=p.items.map(byId).filter(Boolean),full=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const tile=`<small>${d.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB',{month:'short'})}</small>`;
+  return`<div class="plan-li${act&&p.id===OPEN?' sel':''}" data-pid="${esc(p.id)}">${act?`<button class="day" data-open="${esc(p.id)}" aria-expanded="${p.id===OPEN}" aria-controls="pdetail" aria-label="Show the outfit for ${esc(p.title)}, ${esc(full)}">${tile}</button>`:`<div class="day">${tile}</div>`}<div><b style="font-weight:600">${esc(p.title)}</b> <span class="muted">· ${act?`<button class="tbtn" data-open="${esc(p.id)}" aria-label="Show the outfit for ${esc(p.title)} at ${esc(p.time)}">${esc(p.time)}</button>`:esc(p.time)}</span><div class="mini">${its.map(pic).join('')}</div></div><button class="link" data-del="${esc(p.id)}">Remove</button></div>`};
+let OPEN=null;
+const wide=()=>matchMedia('(min-width:1000px)').matches;
+function renderDetail(){
+  document.getElementById('pdetail')?.remove();
+  const p=S.plans.find(x=>x.id===OPEN);if(!p){OPEN=null;return}
+  const d=parseD(p.date),full=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const its=p.items.map(byId).filter(Boolean),R=p.reasons||{};
+  const box=document.createElement('section');box.id='pdetail';box.className='card why';box.setAttribute('aria-label','Outfit details');
+  box.innerHTML=`<button class="close" data-close>Close</button><h3>${esc(p.title)}</h3><p class="when2">${esc(full)}, ${esc(p.time)}</p>
+  ${its.length?`<ul>${its.map(i=>`<li>${pic(i)}<div><b>${esc(i.name)}</b>${R[i.id]?`<p>${esc(R[i.id])}</p>`:''}</div></li>`).join('')}</ul>`:'<p class="muted" style="margin-top:12px">The pieces in this outfit are no longer in your closet.</p>'}`;
+  if(wide())$('#pside').append(box);else{const li=$(`#plans .plan-li[data-pid="${CSS.escape(p.id)}"]`);li?li.after(box):$('#pside').append(box)}
+}
 const upcoming=()=>{const d=ymd(new Date());return S.plans.filter(p=>p.date>=d).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))};
-function renderSoon(){const u=upcoming().slice(0,3);$('#soon').innerHTML=u.length?u.map(planLi).join(''):`<p class="muted">Nothing planned. <a href="#plan">Plan an outfit</a></p>`}
-function renderPlans(){const all=S.plans.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$('#plans').innerHTML=all.length?all.map(planLi).join(''):`<p class="muted">No plans yet. <a href="#plan">Plan an outfit</a> and tap Save.</p>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+function renderSoon(){const u=upcoming().slice(0,3);$('#soon').innerHTML=u.length?u.map(p=>planLi(p,false)).join(''):`<p class="muted">Nothing planned. <a href="#plan">Plan an outfit</a></p>`}
+function renderPlans(){const all=S.plans.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));if(!all.some(p=>p.id===OPEN))OPEN=null;$('#plans').innerHTML=all.length?all.map(p=>planLi(p,true)).join(''):`<p class="muted">No plans yet. <a href="#plan">Plan an outfit</a> and tap Save.</p>`;renderDetail()}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('#plans [data-open]');if(o){OPEN=o.dataset.open;renderPlans();$('#pdetail .close')?.focus({preventScroll:true});return}
+  if(e.target.closest('#pdetail [data-close]')){const was=OPEN;OPEN=null;renderPlans();$(`#plans .plan-li[data-pid="${CSS.escape(was)}"] [data-open]`)?.focus();return}
+  const b=e.target.closest('[data-del]');if(!b)return;
   if(b.dataset.armed){S.plans=S.plans.filter(p=>p.id!==b.dataset.del);save();renderSoon();renderPlans()}
   else{b.dataset.armed=1;b.textContent='Tap again to remove';b.classList.add('warn')}});
 $('#pTime').innerHTML=Array.from({length:16},(_,i)=>`<option>${pad(i+8)}:00</option>`).join('');
@@ -774,7 +831,7 @@ function show(){
 }
 addEventListener('hashchange',show);
 const headH=()=>document.documentElement.style.setProperty('--headh',$('.top').offsetHeight+'px');
-addEventListener('resize',()=>{headH();align('dress');align('plan')});headH();
+addEventListener('resize',()=>{headH();if(OPEN&&!$('#v-schedule').hidden)renderDetail();align('dress');align('plan')});headH();
 occChips('dress');occChips('plan');
 show();loadWx();
 }
