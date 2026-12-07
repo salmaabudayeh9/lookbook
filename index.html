@@ -361,6 +361,45 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:12px}
   .dcell:first-child{border-top:0}
   .dcell small{min-height:0}
 }
+
+/* Walnut closet theme: walnut wall, oak niche with brass rails, cream paper cards */
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.0035' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 1.3 0 0 0 -0.35'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.002' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 0.9 0 0 0 -0.3'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,#5a3b28 0 238px,#24160e 238px 241px,#4c3122 241px 478px,#24160e 478px 481px,#56392a 481px 718px,#24160e 718px 721px);background-attachment:fixed;color:#f7ecdc}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.11' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 1.1 0 0 0 -0.35'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(#2e1d13,#3a2619);backdrop-filter:none;border-bottom:3px solid #c9a25a;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.brand{color:#f7ecdc}.tabs a{color:rgba(247,236,220,.78)}.tabs a:hover,.tabs a[aria-current=page]{color:#fff}.tabs a[aria-current=page]{border-bottom-color:#c9a25a}
+.view h1,.view h2,.hello,.hello b,.intro .muted,.ctop .muted{color:#f7ecdc}
+.hello{color:#e9d6bd}.hello a{color:#f7ecdc}
+.chip{background:#fbf4ea;border-color:rgba(0,0,0,.12);color:#2f2521}
+.chip[aria-pressed=true]{background:#2a1a10;border-color:#c9a25a;color:#f7ecdc}
+.stage{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.11' numOctaves='4' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.28 0 0 0 0 0.14 0.9 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(#d9b083,#c99a6b);box-shadow:inset 0 10px 18px rgba(40,20,5,.28),inset 0 -3px 0 rgba(40,20,5,.2);border:6px solid #2e1d13;color:#2f2521}
+.srow{position:relative}.srow::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;background:linear-gradient(#e6c98a,#a8823f);box-shadow:0 2px 3px rgba(0,0,0,.22);z-index:0}
+.strip{position:relative;z-index:1}
+#stage-dress .rlabel,#stage-plan .rlabel{background:#fbf4ea;color:#5a4637}
+.picks .label,.rlabel{color:#4a3526}.fit{color:#3f5a34}.it span{color:#2f2521}
+.btn{background:#2a1a10;color:#f7ecdc;border:1.5px solid #c9a25a}.btn.ghost{background:#fbf4ea;color:#2f2521;border-color:#2a1a10}
+.link{color:#4a3526}
+.card{background:#fbf4ea;border:0;color:#2f2521;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.card .muted{color:#7a6b63}
+@media(max-width:900px){.srow::before{top:30px}#stage-dress .rlabel{background:none}}
+
+/* text on the wood */
+.view .muted,.view .note,.gitem small,.intro p{color:#dcc6a8}
+.view .link,.gitem .link{color:#f3dfc0}
+.gitem b{color:#f7ecdc}
+.field>span,.field label{color:#f7ecdc}
+/* light surfaces keep dark ink */
+.card,.stage,.add,.shops a,.shot,.hrow,.drowz,.plan-li,#pdetail{color:#2f2521}
+.card .muted,.card .note,.stage .muted,.add .muted,.add .note,.shot .muted,.plan-li .muted,.shops a span,.hcell small,#pdetail .when2,#pdetail li p{color:#7a6b63}
+.card .link,.stage .link,.plan-li .link,.add .link{color:#4a3526}
+.add .field>span,.add .field label{color:#2f2521}
+.shops b{color:#2f2521}
+.shot{background:#f3e7d6}
+#plans .plan-li{background:#fbf4ea;margin-bottom:8px;border-top:0}
+#plans .plan-li.sel{background:#f0dcc0}
+#plans .plan-li .day{border-color:#2f2521;color:#2f2521}
+.hcell.nowh{background:#f0dcc0}
+.wxsec .note{color:#dcc6a8}
+#toast{background:#2a1a10;color:#f7ecdc;border:1px solid #c9a25a}
+.view .shops a :is(span,small,p,.muted),.view .shot :is(span,small,p,.muted),.view .add :is(.muted,.note),.view .card :is(.muted,.note),.view .plan-li .muted{color:#7a6b63}
 </style>
 <section id="v-weather" class="view" hidden>
   <div class="wxp" id="wxPanel"><div id="wxDeco" aria-hidden="true"></div><div class="wrap wxin" style="position:relative">
