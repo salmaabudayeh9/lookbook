@@ -362,40 +362,52 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:12px}
   .dcell small{min-height:0}
 }
 
-/* Site-wide wood: the group's photo (wood.jpg), applied once to the page and shared by every tab.
-   Explicit choices keep their own surfaces: the Weather day/night/rain panel, cream cards, garment tiles. */
-:root{--wood:#bea280 url("wood.jpg") 0 0/600px auto repeat fixed;--on-wood:#2a1d14;--on-wood-soft:#4a3526;--backing:rgba(251,244,234,.82)}
-html,body{background:var(--wood)}
-body{color:var(--on-wood)}
-.top{background:linear-gradient(rgba(251,244,234,.6),rgba(251,244,234,.6)),var(--wood);background-attachment:fixed;backdrop-filter:none;border-bottom:1px solid rgba(60,35,15,.35);box-shadow:0 4px 14px rgba(60,35,15,.18)}
-.brand{color:var(--on-wood)}
-.tabs a{color:var(--on-wood-soft)}.tabs a:hover,.tabs a[aria-current=page]{color:var(--on-wood)}
-.tabs a[aria-current=page]{border-bottom-color:var(--on-wood)}
-/* text straight on the grain: dark ink, and a soft backing only on small text */
-.view h1,.view>.wrap>h2,.wxsec h2{color:var(--on-wood)}
-.hello,.intro p,.view>.wrap>.muted,.wxsec .note,#count,.gitem small,.gitem b,.field>span,.field label{color:var(--on-wood)}
-.hello,.intro p,.wxsec .note,#count,.gitem b,.gitem small{background:var(--backing);width:fit-content;padding:1px 6px;margin-left:-6px}
-.view .link,.gitem .link{color:var(--on-wood);background:var(--backing);padding:1px 6px}
-.hello a{color:var(--on-wood)}
-/* the outfit area reveals the same wall; the brass rails stay as hangers */
-.stage{background:transparent;border:1.5px solid rgba(60,35,15,.45);box-shadow:none;color:var(--ink)}
+/* Walnut closet theme: walnut wall, oak niche with brass rails, cream paper cards */
+body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.0035' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 1.3 0 0 0 -0.35'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.002' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 0.9 0 0 0 -0.3'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,#5a3b28 0 238px,#24160e 238px 241px,#4c3122 241px 478px,#24160e 478px 481px,#56392a 481px 718px,#24160e 718px 721px);background-attachment:fixed;color:#f7ecdc}
+.top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.11' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 1.1 0 0 0 -0.35'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(#2e1d13,#3a2619);backdrop-filter:none;border-bottom:3px solid #c9a25a;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.brand{color:#f7ecdc}.tabs a{color:rgba(247,236,220,.78)}.tabs a:hover,.tabs a[aria-current=page]{color:#fff}.tabs a[aria-current=page]{border-bottom-color:#c9a25a}
+.view h1,.view h2,.hello,.hello b,.intro .muted,.ctop .muted{color:#f7ecdc}
+.hello{color:#e9d6bd}.hello a{color:#f7ecdc}
+.chip{background:#fbf4ea;border-color:rgba(0,0,0,.12);color:#2f2521}
+.chip[aria-pressed=true]{background:#2a1a10;border-color:#c9a25a;color:#f7ecdc}
+.stage{background:var(--light-wood);box-shadow:inset 0 10px 18px rgba(40,20,5,.28),inset 0 -3px 0 rgba(40,20,5,.2);border:6px solid #2e1d13;color:#2f2521}
 .srow{position:relative}.srow::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;background:linear-gradient(#e6c98a,#a8823f);box-shadow:0 2px 3px rgba(0,0,0,.22);z-index:0}
 .strip{position:relative;z-index:1}
-.picks .label{background:var(--backing);padding:1px 6px;width:fit-content}
-#stage-dress .rlabel,#stage-plan .rlabel{background:var(--backing);color:var(--on-wood)}
-.it span{color:var(--on-wood);background:var(--backing);padding:0 5px}
-.fit{color:#3f5a34}
-@media(max-width:900px){.srow::before{top:30px}.rlabel{background:var(--backing);width:fit-content;padding:1px 6px}}
-/* cards stay cream paper, now lifted off the wood */
-.card,.add,.shops a,.plan-li,.hrow,.drowz,#pdetail{color:var(--ink)}
-.card,.add,.shops a,.hrow,.drowz{box-shadow:0 6px 16px rgba(60,35,15,.18)}
-.card{background:var(--paper);border:0}
-#plans .plan-li{background:var(--paper);margin-bottom:8px;border-top:0;box-shadow:0 4px 12px rgba(60,35,15,.15)}
+#stage-dress .rlabel,#stage-plan .rlabel{background:#fbf4ea;color:#5a4637}
+.picks .label,.rlabel{color:#4a3526}.fit{color:#3f5a34}.it span{color:#2f2521}
+.btn{background:#2a1a10;color:#f7ecdc;border:1.5px solid #c9a25a}.btn.ghost{background:#fbf4ea;color:#2f2521;border-color:#2a1a10}
+.link{color:#4a3526}
+.card{background:#fbf4ea;border:0;color:#2f2521;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.card .muted{color:#7a6b63}
+@media(max-width:900px){.srow::before{top:30px}#stage-dress .rlabel{background:none}}
+
+/* text on the wood */
+.view .muted,.view .note,.gitem small,.intro p{color:#dcc6a8}
+.view .link,.gitem .link{color:#f3dfc0}
+.gitem b{color:#f7ecdc}
+.field>span,.field label{color:#f7ecdc}
+/* light surfaces keep dark ink */
+.card,.stage,.add,.shops a,.shot,.hrow,.drowz,.plan-li,#pdetail{color:#2f2521}
+.card .muted,.card .note,.stage .muted,.add .muted,.add .note,.shot .muted,.plan-li .muted,.shops a span,.hcell small,#pdetail .when2,#pdetail li p{color:#7a6b63}
+.card .link,.stage .link,.plan-li .link,.add .link{color:#4a3526}
+.add .field>span,.add .field label{color:#2f2521}
+.shops b{color:#2f2521}
+.shot{background:#f3e7d6}
+#plans .plan-li{background:#fbf4ea;margin-bottom:8px;border-top:0}
 #plans .plan-li.sel{background:#f0dcc0}
-#plans .plan-li .day{border-color:var(--ink);color:var(--ink)}
-.chip{background:var(--paper)}
-.btn{border:1.5px solid var(--ink)}
-#toast{background:var(--ink);color:#fffcf8}
+#plans .plan-li .day{border-color:#2f2521;color:#2f2521}
+.hcell.nowh{background:#f0dcc0}
+.wxsec .note{color:#dcc6a8}
+#toast{background:#2a1a10;color:#f7ecdc;border:1px solid #c9a25a}
+.view .shops a :is(span,small,p,.muted),.view .shot :is(span,small,p,.muted),.view .add :is(.muted,.note),.view .card :is(.muted,.note),.view .plan-li .muted{color:#7a6b63}
+
+
+/* Light wood photo (wood.jpg): the fallback for surfaces we never styled on purpose,
+   like the outfit niche, the screenshot drop box and the add-clothes preview. Set once, reused everywhere. */
+:root{--light-wood:#bea280 url("wood.jpg") 0 0/600px auto repeat}
+.shot,.preview{background:var(--light-wood);color:#2a1d14}
+.shot :is(b,strong,span,small,p),.preview :is(b,span,small,p){background:rgba(251,244,234,.85);padding:1px 6px}
+.it span{background:rgba(251,244,234,.85);padding:0 5px}
 /* type: Playfair Display titles, Lora italic subtitles, Jost body */
 h2,h3{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
 h1{letter-spacing:-.015em}
@@ -475,7 +487,10 @@ function garment(shape,hex){
   const g=G[shape]||G.tee;
   return `<svg viewBox="${g.vb||'0 0 100 124'}" aria-hidden="true"><ellipse cx="50" cy="${g.y}" rx="36" ry="3.6" fill="rgba(70,45,30,.12)"/><path d="${g.b}" fill="${hex}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/>${g.s?`<path d="${g.s}" fill="rgba(40,20,10,.10)"/>`:''}${g.l?`<path d="${g.l}" fill="${hex}" stroke="${INK}" stroke-width="1.1" stroke-linejoin="round"/><path d="${g.l}" fill="rgba(255,255,255,.12)"/>`:''}${g.f?`<path d="${g.f}" fill="#f8f4ee" stroke="${INK}" stroke-width="1.1"/>`:''}<path d="${g.d}" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>${(g.o||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="${INK}"/>`).join('')}</svg>`;
 }
-const pic=it=>`<div class="pic">${it.img?`<img src="${esc(it.img)}" alt="">`:garment(it.shape,hexOf(it.colour))}</div>`;
+/* real product photos for the sample closet (backgrounds removed, one canvas size); added clothes keep their own photo or drawing */
+const PHOTO={"Yellow raincoat": "clothes/yellow-raincoat.webp", "Navy blazer": "clothes/navy-blazer.webp", "Denim jacket": "clothes/denim-jacket.webp", "White trainers": "clothes/white-trainers.webp", "Black boots": "clothes/black-boots.webp", "Lilac dress": "clothes/lilac-dress.webp", "Sage skirt": "clothes/sage-skirt.webp", "Black dress": "clothes/black-dress.webp", "Grey wool coat": "clothes/grey-wool-coat.webp", "Camel loafers": "clothes/camel-loafers.webp", "Black skirt": "clothes/black-skirt.webp", "Beige trousers": "clothes/beige-trousers.webp", "Rust jumper": "clothes/rust-jumper.webp", "Black jumper": "clothes/black-jumper.webp", "Dark jeans": "clothes/dark-jeans.webp", "Black trousers": "clothes/black-trousers.webp", "Sage knit jumper": "clothes/sage-knit-jumper.webp", "White shirt": "clothes/white-shirt.webp", "Cream blouse": "clothes/cream-blouse.webp", "Light blue shirt": "clothes/light-blue-shirt.webp", "White T-shirt": "clothes/white-t-shirt.webp", "Red blouse": "clothes/red-blouse.webp", "Pink T-shirt": "clothes/pink-t-shirt.webp"};
+const photoOf=it=>it.img||(/^s\d+$/.test(it.id)&&PHOTO[it.name])||'';
+const pic=it=>{const p=photoOf(it);return`<div class="pic${p?' photo':''}">${p?`<img src="${esc(p)}" alt="" loading="lazy" decoding="async">`:garment(it.shape,hexOf(it.colour))}</div>`};
 
 /* ---------- saved closet ---------- */
 const SAMPLE=[['White T-shirt','tee','White'],['Pink T-shirt','tee','Pink'],['Light blue shirt','shirt','Blue'],['Cream blouse','blouse','Cream'],['White shirt','shirt','White'],['Red blouse','blouse','Red',1,2],['Sage knit jumper','jumper','Sage',2,2],['Black jumper','jumper','Black',2,2],['Rust jumper','jumper','Rust'],['Dark jeans','jeans','Navy'],['Beige trousers','trousers','Beige'],['Black trousers','trousers','Black',2,3],['Sage skirt','skirt','Sage'],['Black skirt','skirt','Black',1,2],['Lilac dress','dress','Lilac'],['Black dress','dress','Black',1,3],['White trainers','trainers','White'],['Camel loafers','loafers','Camel'],['Black boots','boots','Black',3,2,1],['Denim jacket','jacket','Blue'],['Navy blazer','blazer','Navy'],['Grey wool coat','coat','Grey'],['Yellow raincoat','raincoat','Yellow',2,1,1]]
