@@ -6,20 +6,20 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Lookbook: outfit ideas from your own closet, for where you're going, the weather and the time of day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Lora:ital,wght@1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday and friendly, for every age and every gender
    IDEA a wardrobe flat lay: your own pieces laid out top to toe, swiped like hangers on a rail
    PICTURE the outfit itself, one row per piece, centred, with neighbours peeking in
    COLOUR oat ground, blush stage, clay for actions, sage for calm notes, cocoa ink
-   TYPE Instrument Serif headlines + DM Sans 17px
+   TYPE Playfair Display titles, Lora italic subtitles, Jost body 17px
    LAYOUT light top bar with centred tabs; outfit column left, notes right; phone stacks */
 :root{color-scheme:light;--bg:light-dark(#f6f0e9,#1b1714);--paper:light-dark(#fffcf8,#241f1b);--ink:light-dark(#2f2521,#f2eae2);--muted:light-dark(#7a6b63,#b4a69c);--line:light-dark(#e6dacf,#3a322c);--clay:light-dark(#b8634a,#e3906f);--clay-ink:light-dark(#fff,#1b1714);--sage:light-dark(#76866a,#a6b596);--blush:light-dark(#f0e3d8,#2b2420);--tile:light-dark(#f3e9df,#2e2722);--sun:#e9b54f}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0;border-radius:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.brand,.big{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.big{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6vw,64px)}
 h2{font-size:clamp(28px,3.4vw,36px)}
 h3{font-size:26px}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .chips.wrapit{flex-wrap:wrap;overflow:visible}
 .chip{flex:none;min-height:46px;padding:0 18px;border:1.5px solid var(--line);background:var(--paper);font-weight:500;font-size:16px;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-input,select{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);min-height:50px;padding:0 14px;width:100%}
+input,select{font:16px Jost,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);min-height:50px;padding:0 14px;width:100%}
 .field{display:grid;gap:8px;margin-bottom:22px}
 .field>span,.label{font-weight:600}
 .view{padding-block:clamp(28px,4vw,56px) 64px}
@@ -56,7 +56,7 @@ input,select{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);backgroun
 .tabs a{flex:none;padding:6px 14px 10px;text-decoration:none;font-weight:500;font-size:16px;color:var(--muted);border-bottom:2px solid transparent}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--clay)}
-@media(max-width:760px){.bar{padding:6px 4px 0}.brand{font-size:36px}.tabs{flex-wrap:wrap;gap:0 2px}.tabs a{padding:5px 7px 8px;font-size:14.5px}}
+@media(max-width:760px){.bar{padding:6px 4px 0}.brand{font-size:36px}.tabs{flex-wrap:wrap;gap:0 2px}.tabs a{padding:5px 6px 8px;font-size:14px}}
 </style>
 <header class="top"><div class="bar">
   <a class="brand" href="#dress">Lookbook</a>
@@ -128,7 +128,7 @@ input,select{font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);backgroun
 .plan-li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .plan-li:first-of-type{border-top:0}
 .day{width:58px;text-align:center;border:1.5px solid var(--ink);padding:4px 0}
-.day b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;line-height:1}
+.day b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:30px;line-height:1}
 .day small{font-size:13px}
 button.day{background:none;color:inherit;font:inherit;cursor:pointer}
 .tbtn{background:none;border:0;padding:2px 0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
@@ -309,7 +309,7 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 .wxnow{display:grid;gap:2px}
 .citysel{appearance:none;-webkit-appearance:none;width:auto;min-height:40px;padding:0 30px 0 0;border:0;border-bottom:1.5px solid currentColor;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 4px center/12px;color:var(--fg);font-weight:600;font-size:18px;justify-self:start;cursor:pointer}
 .citysel option{color:#2f2521;background:#fff}
-.wxtemp{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(84px,9vw,118px);line-height:.95;letter-spacing:-.02em}
+.wxtemp{font-family:"Playfair Display",Georgia,serif;font-size:clamp(84px,9vw,118px);line-height:.95;letter-spacing:-.02em}
 .wxcond{font-size:17px}
 .wxlocal{font-size:14px;color:var(--soft)}
 .fitrow{display:flex;justify-content:space-around;align-items:end;gap:clamp(8px,2vw,28px)}
@@ -331,8 +331,8 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 .orb.sun,.orb.moon{clip-path:circle(50%)}
 .drops{position:absolute;inset:0;pointer-events:none;opacity:.35}
 .drops i{position:absolute;width:1.5px;height:26px;background:#fff;transform:rotate(18deg)}
-.advice{margin:20px 0 0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(26px,2.6vw,34px);line-height:1.15;max-width:34ch}
-.wxsec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 10px}
+.advice{margin:20px 0 0;font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(22px,2.2vw,29px);line-height:1.15;max-width:34ch}
+.wxsec{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:22px 0 10px}
 .wxsec h2{font-size:clamp(24px,2.6vw,30px)}
 .hrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);background:var(--paper)}
 .hcell{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-left:1px solid var(--line);font-size:15px;text-align:center}
@@ -362,44 +362,46 @@ details summary{cursor:pointer;font-weight:600;margin-bottom:12px}
   .dcell small{min-height:0}
 }
 
-/* Walnut closet theme: walnut wall, oak niche with brass rails, cream paper cards */
-body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11 0.0035' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 1.3 0 0 0 -0.35'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06 0.002' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 0.9 0 0 0 -0.3'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,#5a3b28 0 238px,#24160e 238px 241px,#4c3122 241px 478px,#24160e 478px 481px,#56392a 481px 718px,#24160e 718px 721px);background-attachment:fixed;color:#f7ecdc}
-.top{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.11' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0 0.02 1.1 0 0 0 -0.35'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(#2e1d13,#3a2619);backdrop-filter:none;border-bottom:3px solid #c9a25a;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.brand{color:#f7ecdc}.tabs a{color:rgba(247,236,220,.78)}.tabs a:hover,.tabs a[aria-current=page]{color:#fff}.tabs a[aria-current=page]{border-bottom-color:#c9a25a}
-.view h1,.view h2,.hello,.hello b,.intro .muted,.ctop .muted{color:#f7ecdc}
-.hello{color:#e9d6bd}.hello a{color:#f7ecdc}
-.chip{background:#fbf4ea;border-color:rgba(0,0,0,.12);color:#2f2521}
-.chip[aria-pressed=true]{background:#2a1a10;border-color:#c9a25a;color:#f7ecdc}
-.stage{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.11' numOctaves='4' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.28 0 0 0 0 0.14 0.9 0 0 0 -0.32'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(#d9b083,#c99a6b);box-shadow:inset 0 10px 18px rgba(40,20,5,.28),inset 0 -3px 0 rgba(40,20,5,.2);border:6px solid #2e1d13;color:#2f2521}
+/* Site-wide wood: the group's photo (wood.jpg), applied once to the page and shared by every tab.
+   Explicit choices keep their own surfaces: the Weather day/night/rain panel, cream cards, garment tiles. */
+:root{--wood:#bea280 url("wood.jpg") 0 0/600px auto repeat fixed;--on-wood:#2a1d14;--on-wood-soft:#4a3526;--backing:rgba(251,244,234,.82)}
+html,body{background:var(--wood)}
+body{color:var(--on-wood)}
+.top{background:linear-gradient(rgba(251,244,234,.6),rgba(251,244,234,.6)),var(--wood);background-attachment:fixed;backdrop-filter:none;border-bottom:1px solid rgba(60,35,15,.35);box-shadow:0 4px 14px rgba(60,35,15,.18)}
+.brand{color:var(--on-wood)}
+.tabs a{color:var(--on-wood-soft)}.tabs a:hover,.tabs a[aria-current=page]{color:var(--on-wood)}
+.tabs a[aria-current=page]{border-bottom-color:var(--on-wood)}
+/* text straight on the grain: dark ink, and a soft backing only on small text */
+.view h1,.view>.wrap>h2,.wxsec h2{color:var(--on-wood)}
+.hello,.intro p,.view>.wrap>.muted,.wxsec .note,#count,.gitem small,.gitem b,.field>span,.field label{color:var(--on-wood)}
+.hello,.intro p,.wxsec .note,#count,.gitem b,.gitem small{background:var(--backing);width:fit-content;padding:1px 6px;margin-left:-6px}
+.view .link,.gitem .link{color:var(--on-wood);background:var(--backing);padding:1px 6px}
+.hello a{color:var(--on-wood)}
+/* the outfit area reveals the same wall; the brass rails stay as hangers */
+.stage{background:transparent;border:1.5px solid rgba(60,35,15,.45);box-shadow:none;color:var(--ink)}
 .srow{position:relative}.srow::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;background:linear-gradient(#e6c98a,#a8823f);box-shadow:0 2px 3px rgba(0,0,0,.22);z-index:0}
 .strip{position:relative;z-index:1}
-#stage-dress .rlabel,#stage-plan .rlabel{background:#fbf4ea;color:#5a4637}
-.picks .label,.rlabel{color:#4a3526}.fit{color:#3f5a34}.it span{color:#2f2521}
-.btn{background:#2a1a10;color:#f7ecdc;border:1.5px solid #c9a25a}.btn.ghost{background:#fbf4ea;color:#2f2521;border-color:#2a1a10}
-.link{color:#4a3526}
-.card{background:#fbf4ea;border:0;color:#2f2521;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.card .muted{color:#7a6b63}
-@media(max-width:900px){.srow::before{top:30px}#stage-dress .rlabel{background:none}}
-
-/* text on the wood */
-.view .muted,.view .note,.gitem small,.intro p{color:#dcc6a8}
-.view .link,.gitem .link{color:#f3dfc0}
-.gitem b{color:#f7ecdc}
-.field>span,.field label{color:#f7ecdc}
-/* light surfaces keep dark ink */
-.card,.stage,.add,.shops a,.shot,.hrow,.drowz,.plan-li,#pdetail{color:#2f2521}
-.card .muted,.card .note,.stage .muted,.add .muted,.add .note,.shot .muted,.plan-li .muted,.shops a span,.hcell small,#pdetail .when2,#pdetail li p{color:#7a6b63}
-.card .link,.stage .link,.plan-li .link,.add .link{color:#4a3526}
-.add .field>span,.add .field label{color:#2f2521}
-.shops b{color:#2f2521}
-.shot{background:#f3e7d6}
-#plans .plan-li{background:#fbf4ea;margin-bottom:8px;border-top:0}
+.picks .label{background:var(--backing);padding:1px 6px;width:fit-content}
+#stage-dress .rlabel,#stage-plan .rlabel{background:var(--backing);color:var(--on-wood)}
+.it span{color:var(--on-wood);background:var(--backing);padding:0 5px}
+.fit{color:#3f5a34}
+@media(max-width:900px){.srow::before{top:30px}.rlabel{background:var(--backing);width:fit-content;padding:1px 6px}}
+/* cards stay cream paper, now lifted off the wood */
+.card,.add,.shops a,.plan-li,.hrow,.drowz,#pdetail{color:var(--ink)}
+.card,.add,.shops a,.hrow,.drowz{box-shadow:0 6px 16px rgba(60,35,15,.18)}
+.card{background:var(--paper);border:0}
+#plans .plan-li{background:var(--paper);margin-bottom:8px;border-top:0;box-shadow:0 4px 12px rgba(60,35,15,.15)}
 #plans .plan-li.sel{background:#f0dcc0}
-#plans .plan-li .day{border-color:#2f2521;color:#2f2521}
-.hcell.nowh{background:#f0dcc0}
-.wxsec .note{color:#dcc6a8}
-#toast{background:#2a1a10;color:#f7ecdc;border:1px solid #c9a25a}
-.view .shops a :is(span,small,p,.muted),.view .shot :is(span,small,p,.muted),.view .add :is(.muted,.note),.view .card :is(.muted,.note),.view .plan-li .muted{color:#7a6b63}
+#plans .plan-li .day{border-color:var(--ink);color:var(--ink)}
+.chip{background:var(--paper)}
+.btn{border:1.5px solid var(--ink)}
+#toast{background:var(--ink);color:#fffcf8}
+/* type: Playfair Display titles, Lora italic subtitles, Jost body */
+h2,h3{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
+h1{letter-spacing:-.015em}
+.view h1{font-size:clamp(36px,5vw,58px)}
+.brand{font-size:42px;font-weight:500}
+@media(max-width:760px){.brand{font-size:33px}}
 </style>
 <section id="v-weather" class="view" hidden>
   <div class="wxp" id="wxPanel"><div id="wxDeco" aria-hidden="true"></div><div class="wrap wxin" style="position:relative">
